@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS donors (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(120) NOT NULL,
+    age INT NOT NULL,
+    blood_group VARCHAR(5) NOT NULL,
+    city VARCHAR(120) NOT NULL,
+    phone VARCHAR(30) NOT NULL,
+    token_hash VARCHAR(64) NOT NULL UNIQUE,
+    verified BOOLEAN NOT NULL DEFAULT FALSE,
+    donation_date VARCHAR(10)
+);
+
+CREATE TABLE IF NOT EXISTS requests (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    patient VARCHAR(120) NOT NULL,
+    blood_group VARCHAR(5) NOT NULL,
+    hospital VARCHAR(160) NOT NULL,
+    city VARCHAR(120) NOT NULL,
+    phone VARCHAR(30) NOT NULL,
+    units INT NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'Pending'
+);
