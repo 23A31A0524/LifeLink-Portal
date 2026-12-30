@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeLink | Save Lives, Donate Blood</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;color:#252525;background:#fff;line-height:1.6}
+header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:white;box-shadow:0 2px 12px #00000010;position:sticky;top:0;z-index:5}
+.logo{font-size:26px;font-weight:800;color:#c71932}
+.logo span{color:#252525}
+nav{display:flex;gap:25px;align-items:center}
+nav a{color:#333;text-decoration:none;font-weight:600;cursor:pointer}
+nav a:hover{color:#c71932}
+button{border:0;border-radius:7px;padding:12px 20px;background:#c71932;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#a71127}
+.outline{background:white;color:#c71932;border:1px solid #c71932}
+.hero{padding:85px 8%;background:linear-gradient(110deg,#fff1f2,#fff 65%);display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:40px;min-height:470px}
+.hero h1{font-size:52px;line-height:1.15;margin:15px 0;color:#252525}
+.hero h1 span{color:#c71932}
+.hero p{font-size:18px;color:#666;max-width:550px;margin-bottom:25px}
+.hero-art{height:300px;border-radius:30px;background:linear-gradient(145deg,#c71932,#7e1023);display:flex;align-items:center;justify-content:center;color:white;font-size:115px;box-shadow:0 20px 50px #c7193233}
+.tag{color:#c71932;font-weight:bold;letter-spacing:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:30px 8%;background:#fff;text-align:center;gap:20px}
+.stats strong{display:block;font-size:28px;color:#c71932}
+section.content{padding:65px 8%}
+.heading{text-align:center;margin-bottom:35px}
+.heading h2{font-size:32px;margin-bottom:8px}
+.heading p{color:#777}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{padding:28px;background:white;border:1px solid #eee;border-radius:14px;box-shadow:0 7px 25px #00000008}
+.card .symbol{font-size:35px}
+.card h3{margin:10px 0;color:#c71932}
+.card p{color:#666}
+.panel{max-width:650px;margin:25px auto;padding:30px;border:1px solid #eee;border-radius:14px;box-shadow:0 8px 30px #0000000b}
+.panel h2{margin-bottom:20px}
+input,select{width:100%;padding:13px;margin:7px 0 15px;border:1px solid #ddd;border-radius:7px;font-size:15px;background:white}
+label{font-weight:600;font-size:14px}
+.panel button{width:100%;margin-top:8px}
+.notice{padding:12px;background:#fff0f1;color:#9e1428;border-radius:7px;margin:12px 0;display:none}
+.result{margin-top:15px;overflow-wrap:anywhere}
+.dashboard{max-width:1100px;margin:30px auto;padding:20px}
+.dashboard table{width:100%;border-collapse:collapse;margin:15px 0;font-size:14px}
+.dashboard th,.dashboard td{padding:12px;border:1px solid #eee;text-align:left}
+.dashboard th{background:#fff0f1}
+footer{background:#211c1d;color:white;padding:35px 8%;text-align:center}
+.hidden{display:none!important}
+@media(max-width:750px){
+ header{padding:15px 5%;height:auto;align-items:flex-start;gap:12px;flex-direction:column}
+ nav{gap:12px;flex-wrap:wrap;font-size:13px}
+ .hero{grid-template-columns:1fr;padding:55px 6%}
+ .hero h1{font-size:38px}
+ .hero-art{height:190px;font-size:80px}
+ .stats,.cards{grid-template-columns:1fr}
+ section.content{padding:45px 6%}
+ .dashboard{overflow-x:auto}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">♥ Life<span>Link</span></div>
+ <nav>
+  <a onclick="show('home')">Home</a>
+  <a onclick="show('donate')">Donate Blood</a>
+  <a onclick="show('request')">Request Blood</a>
+  <a onclick="show('profile')">My Profile</a>
+  <a onclick="show('certificate')">Certificates</a>
+  <a onclick="show('admin')">Admin</a>
+ </nav>
+</header>
+
+<main id="home">
+ <div class="hero">
+  <div>
+   <div class="tag">BE SOMEONE'S REASON TO LIVE</div>
+   <h1>Save Lives.<br><span>Donate Blood.</span></h1>
+   <p>Your one donation can make a life-changing difference. Join our community of blood donors and help patients when they need it most.</p>
+   <button onclick="show('donate')">Become a Donor</button>
+   <button class="outline" onclick="show('request')">Request Blood</button>
+  </div>
+  <div class="hero-art">♥</div>
+ </div>
+ <div class="stats">
+  <div><strong>01</strong>One donation can save lives</div>
+  <div><strong>08</strong>Blood groups supported</div>
+  <div><strong>24/7</strong>Be ready to help</div>
+ </div>
+ <section class="content">
+  <div class="heading"><h2>How LifeLink Works</h2><p>Simple steps. Meaningful impact.</p></div>
+  <div class="cards">
+   <div class="card"><div class="symbol">🩸</div><h3>Register as Donor</h3><p>Share your details and blood group to join our donor community.</p></div>
+   <div class="card"><div class="symbol">🤝</div><h3>Request Blood</h3><p>Submit a blood request with patient and hospital details.</p></div>
+   <div class="card"><div class="symbol">🏅</div><h3>Get Recognized</h3><p>Access your donation certificate after admin verification.</p></div>
+  </div>
+ </section>
+</main>
+
+<section id="donate" class="content hidden">
+ <div class="panel">
+  <h2>Become a Blood Donor</h2>
+  <p>Register your details to join LifeLink.</p>
+  <form id="donorForm">
+   <label>Full Name</label><input name="name" required maxlength="120" placeholder="Enter your name">
+   <label>Age (18–65)</label><input name="age" type="number" min="18" max="65" required>
+   <label>Blood Group</label>
+   <select name="bloodGroup" required><option value="">Select blood group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+   <label>City</label><input name="city" required maxlength="120">
+   <label>Phone Number</label><input name="phone" required maxlength="30">
+   <button type="submit">Register as Donor</button>
+  </form>
+  <div id="donorResult" class="notice"></div>
+ </div>
+</section>
+
+<section id="request" class="content hidden">
+ <div class="panel">
+  <h2>Request Blood</h2>
+  <p>Submit patient and hospital details.</p>
+  <form id="requestForm">
+   <label>Patient Name</label><input name="patient" required maxlength="120">
+   <label>Blood Group Needed</label>
+   <select name="bloodGroup" required><option value="">Select blood group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+   <label>Hospital Name</label><input name="hospital" required maxlength="160">
+   <label>City</label><input name="city" required maxlength="120">
+   <label>Contact Number</label><input name="phone" required maxlength="30">
+   <label>Units Required</label><input name="units" type="number" min="1" max="20" required>
+   <button type="submit">Submit Blood Request</button>
+  </form>
+  <div id="requestResult" class="notice"></div>
+ </div>
+</section>
+
+<section id="profile" class="content hidden">
+ <div class="panel">
+  <h2>My Donor Profile</h2>
+  <p>Enter your private member token received during registration.</p>
+  <input id="memberToken" placeholder="Paste your member token">
+  <button onclick="loadProfile()">View My Profile</button>
+  <div id="profileResult" class="result"></div>
+ </div>
+</section>
+
+<section id="certificate" class="content hidden">
+ <div class="panel">
+  <h2>Donation Certificate</h2>
+  <p>First verify your donor profile. Certificates are available only after admin verification.</p>
+  <button onclick="show('profile')">Go to My Profile</button>
+  <div id="certificateResult"></div>
+ </div>
+</section>
+
+<section id="admin" class="content hidden">
+ <div class="panel">
+  <h2>Admin Login</h2>
+  <label>Admin Password</label>
+  <input id="adminKey" type="password" placeholder="Enter admin password">
+  <button onclick="loadAdmin()">Login to Dashboard</button>
+  <div id="adminResult" class="result"></div>
+ </div>
+ <div id="adminDashboard" class="dashboard hidden"></div>
+</section>
+
+<footer>
+ <h2>♥ LifeLink</h2>
+ <p>Connecting donors. Supporting patients. Saving lives.</p>
+ <p>For emergencies, contact your nearest hospital directly.</p>
+ <p>© 2026 LifeLink Blood Donation Portal</p>
+</footer>
+
+<script>
+function show(id){
+ document.querySelectorAll('main,section.content').forEach(x=>x.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ window.scrollTo(0,0);
+}
+async function api(url,options={}){
+ const response=await fetch(url,options);
+ const data=await response.json().catch(()=>({message:'Unexpected server response'}));
+ if(!response.ok)throw new Error(data.message||'Request failed');
+ return data;
+}
+function message(id,text){
+ const el=document.getElementById(id);
+ el.style.display='block';el.textContent=text;
+}
+document.getElementById('donorForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const data=Object.fromEntries(new FormData(e.target));
+ data.age=Number(data.age);
+ try{
+  const result=await api('/api/donors',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  localStorage.setItem('lifelinkToken',result.token);
+  document.getElementById('memberToken').value=result.token;
+  message('donorResult','Registration successful! Your private member token: '+result.token+' — Save it safely.');
+ }catch(err){message('donorResult',err.message);}
+});
+document.getElementById('requestForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const data=Object.fromEntries(new FormData(e.target));
+ data.units=Number(data.units);
+ try{
+  await api('/api/requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  message('requestResult','Your blood request has been submitted successfully.');
+  e.target.reset();
+ }catch(err){message('requestResult',err.message);}
+});
+async function loadProfile(){
+ const token=document.getElementById('memberToken').value.trim()||localStorage.getItem('lifelinkToken');
+ if(!token){document.getElementById('profileResult').textContent='Please enter your member token.';return;}
+ try{
+  localStorage.setItem('lifelinkToken',token);
+  const p=await api('/api/profile',{headers:{'X-Member-Token':token}});
+  document.getElementById('profileResult').innerHTML=
+   '<h3>Donor Details</h3><p>Name: '+safe(p.name)+'</p><p>Age: '+safe(p.age)+'</p><p>Blood Group: '+safe(p.blood_group)+'</p><p>City: '+safe(p.city)+'</p><p>Verified: '+(p.verified?'Yes':'Not yet')+'</p><p>Donation Date: '+safe(p.donation_date||'Not available')+'</p>';
+  const cert=document.getElementById('certificateResult');
+  if(p.verified){
+   cert.innerHTML='<p>Donation verified. Your certificate is ready.</p><button onclick="printCertificate()">Print / Save Certificate as PDF</button>';
+   window.lifeProfile=p;
+  }else{
+   cert.textContent='Your donation has not yet been verified by the administrator.';
+  }
+ }catch(err){document.getElementById('profileResult').textContent=err.message;}
+}
+function safe(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function printCertificate(){
+ const p=window.lifeProfile;
+ if(!p||!p.verified)return;
+ const w=window.open('','_blank');
+ w.document.write('<html><head><title>LifeLink Certificate</title><style>body{font-family:Arial;text-align:center;padding:70px;border:12px solid #c71932;margin:25px}h1{color:#c71932;font-size:38px}p{font-size:20px;margin:22px}</style></head><body><h1>♥ LifeLink</h1><h2>Certificate of Appreciation</h2><p>This certificate is proudly presented to</p><h1>'+safe(p.name)+'</h1><p>For being a verified blood donor and helping save lives.</p><p>Blood Group: '+safe(p.blood_group)+'</p><p>Donation Date: '+safe(p.donation_date)+'</p><p>Thank you for making a difference.</p></body></html>');
+ w.document.close();w.print();
+}
+async function loadAdmin(){
+ const key=document.getElementById('adminKey').value;
+ try{
+  const data=await api('/api/admin',{headers:{'X-Admin-Key':key}});
+  window.lifeAdminKey=key;
+  const d=document.getElementById('adminDashboard');
+  d.classList.remove('hidden');
+  d.innerHTML='<h2>Admin Dashboard</h2><h3>Donors ('+data.donors.length+')</h3><table><tr><th>Name</th><th>Blood Group</th><th>City</th><th>Status</th><th>Verify</th></tr>'+
+   data.donors.map(x=>'<tr><td>'+safe(x.name)+'</td><td>'+safe(x.blood_group)+'</td><td>'+safe(x.city)+'</td><td>'+ (x.verified?'Verified':'Pending')+'</td><td>'+(x.verified?'—':'<input type="date" id="date'+x.id+'"><button onclick="verifyDonor('+x.id+')">Verify</button>')+'</td></tr>').join('')+
+   '</table><h3>Blood Requests ('+data.requests.length+')</h3><table><tr><th>Patient</th><th>Blood Group</th><th>Hospital</th><th>City</th><th>Units</th><th>Status</th><th>Update</th></tr>'+
+   data.requests.map(x=>'<tr><td>'+safe(x.patient)+'</td><td>'+safe(x.blood_group)+'</td><td>'+safe(x.hospital)+'</td><td>'+safe(x.city)+'</td><td>'+safe(x.units)+'</td><td>'+safe(x.status)+'</td><td><select id="status'+x.id+'"><option>Pending</option><option>Approved</option><option>Closed</option></select><button onclick="updateRequest('+x.id+')">Save</button></td></tr>').join('')+'</table>';
+  document.getElementById('adminResult').textContent='Admin login successful.';
+ }catch(err){document.getElementById('adminResult').textContent=err.message;}
+}
+async function verifyDonor(id){
+ const date=document.getElementById('date'+id).value;
+ if(!date){alert('Select donation date');return;}
+ try{await api('/api/admin/donors/'+id+'/verify',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':window.lifeAdminKey},body:JSON.stringify({date})});loadAdmin();}
+ catch(err){alert(err.message);}
+}
+async function updateRequest(id){
+ const status=document.getElementById('status'+id).value;
+ try{await api('/api/admin/requests/'+id,{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':window.lifeAdminKey},body:JSON.stringify({status})});loadAdmin();}
+ catch(err){alert(err.message);}
+}
+</script>
+</body>
+</html>
